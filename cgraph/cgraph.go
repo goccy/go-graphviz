@@ -3,6 +3,7 @@ package cgraph
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 
 	"github.com/goccy/go-graphviz/cdt"
@@ -896,6 +897,9 @@ func (g *Graph) CreateNodeByID(id ID) (*Node, error) {
 	res, err := g.wasm.IdNode(context.Background(), uint64(id), 1)
 	if err != nil {
 		return nil, err
+	}
+	if res == nil {
+		return nil, fmt.Errorf("cgraph: could not create node with ID %d", id)
 	}
 	return toNode(res), nil
 }
